@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Committee</title>
+<title>COFHA Committee</title>
 
 <style>
 * {
@@ -17,16 +17,16 @@ html, body {
     width: 100%;
     height: 698px;
     overflow: hidden;
-    background: transparent;
+    background: transparent !important;
     font-family: Arial, Helvetica, sans-serif;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .committee-panel {
     width: 320px;
     height: 698px;
     padding: 13px 12px 10px;
-    background: transparent;
+    background: transparent !important;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
@@ -60,10 +60,10 @@ html, body {
     color: #CFFFAC;
     font-size: 12px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.5;
     text-transform: uppercase;
     letter-spacing: 0.65px;
-    margin: 14px 0 9px;
+    margin: 15px 0 9px;
 }
 
 .member {
@@ -81,7 +81,7 @@ html, body {
     border-radius: 50%;
     object-fit: cover;
     border: 1.5px solid rgba(207,255,172,0.65);
-    background: rgba(255,255,255,0.08);
+    background: transparent;
 }
 
 .member-info {
@@ -91,16 +91,16 @@ html, body {
 }
 
 .member-name {
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 11.5px;
-    line-height: 1.35;
+    line-height: 1.4;
     font-weight: 700;
 }
 
 .member-role {
-    color: rgba(255,255,255,0.68);
+    color: rgba(255,255,255,0.72);
     font-size: 10px;
-    line-height: 1.4;
+    line-height: 1.45;
     margin-top: 3px;
 }
 
@@ -129,11 +129,9 @@ html, body {
     <div class="main-heading">COMMITTEE</div>
 
     <div class="section-heading">International Advisory Committee</div>
-
     <div id="international-members"></div>
 
     <div class="section-heading">National &amp; Organizing Committee Members</div>
-
     <div id="national-members"></div>
 
 </div>
@@ -212,8 +210,9 @@ function createMember(member) {
     img.src = image;
     img.alt = name;
     img.loading = "lazy";
+
     img.onerror = function() {
-        this.style.visibility = "hidden";
+        this.style.display = "none";
     };
 
     const info = document.createElement("div");
@@ -243,8 +242,11 @@ function createMember(member) {
     return card;
 }
 
-const internationalContainer = document.getElementById("international-members");
-const nationalContainer = document.getElementById("national-members");
+const internationalContainer =
+    document.getElementById("international-members");
+
+const nationalContainer =
+    document.getElementById("national-members");
 
 internationalMembers.forEach(member => {
     internationalContainer.appendChild(createMember(member));
