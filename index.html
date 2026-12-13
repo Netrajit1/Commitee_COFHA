@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Committee</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 698px;
+    overflow: hidden;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+}
+
+.committee-panel {
+    width: 320px;
+    height: 698px;
+    padding: 13px 12px 10px;
+    background: transparent;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(207,255,172,0.45) transparent;
+}
+
+.committee-panel::-webkit-scrollbar {
+    width: 4px;
+}
+
+.committee-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.committee-panel::-webkit-scrollbar-thumb {
+    background: rgba(207,255,172,0.45);
+    border-radius: 10px;
+}
+
+.main-heading {
+    color: #CFFFAC;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 13px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(207,255,172,0.35);
+}
+
+.section-heading {
+    color: #CFFFAC;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.65px;
+    margin: 14px 0 9px;
+}
+
+.member {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.member img {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(207,255,172,0.65);
+    background: rgba(255,255,255,0.08);
+}
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1px;
+}
+
+.member-name {
+    color: #ffffff;
+    font-size: 11.5px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.member-role {
+    color: rgba(255,255,255,0.68);
+    font-size: 10px;
+    line-height: 1.4;
+    margin-top: 3px;
+}
+
+.member-tag {
+    display: inline-block;
+    color: #CFFFAC;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+@media (max-width: 320px) {
+    .committee-panel {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="committee-panel">
+
+    <div class="main-heading">COMMITTEE</div>
+
+    <div class="section-heading">International Advisory Committee</div>
+
+    <div id="international-members"></div>
+
+    <div class="section-heading">National &amp; Organizing Committee Members</div>
+
+    <div id="national-members"></div>
+
+</div>
+
+<script>
+const internationalMembers = [
+    ["Prof. P. I. John", "Ex-Professor and Head, FCIPT-IPR, India", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof%20P%20I%20John.jpeg"],
+    ["Prof. Abhijeet Sen", "Emeritus Professor, IPR, Gandhinagar, India", "https://nectar.dst.gov.in/sites/default/files/inline-images/abhi.png"],
+    ["Mr. Pravin Shirse", "Country President India, Oerlikon Balzers India", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_28.png"],
+    ["Prof. Rajdeep Singh Rawat", "National Technological University, Singapore", "https://nectar.dst.gov.in/sites/default/files/inline-images/Rajdeep%20Singh%20Rawat%20%28Prof%29_Official%20Portrait_0.jpg"],
+    ["Dr. Tapas Ganguli", "Director, IPR, Gandhinagar", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_2.png"],
+    ["Prof. Roman Schrittwieser", "University of Innsbruck", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_3.png"],
+    ["Prof. Kazunori Koga", "Kyushu University, Japan", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_4_1.png"],
+    ["Dr. Shivkumar Kalyanaraman", "CEO, ANRF", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_1.png"],
+    ["Prof. Hiromasa Tanaka", "Nagoya University, Japan", "https://nectar.dst.gov.in/sites/default/files/inline-images/image33.jpeg"],
+    ["Dr. Georgi Trenchev", "Antwerp University, Belgium", "https://nectar.dst.gov.in/sites/default/files/inline-images/page_4_image_7.png"],
+    ["Dr. Fabrice Gourbilleau", "Research Director, CNRS, France", "https://nectar.dst.gov.in/sites/default/files/inline-images/Fabrice%20Gourbilleau.png"],
+    ["Dr. Paul Scheier", "University of Innsbruck", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr.%20Paul.png"],
+    ["Dr. Nozomi Takeuchi", "School of Engineering, Institute of Science Tokyo", "https://nectar.dst.gov.in/sites/default/files/inline-images/Nozomi%20Takeuchi.png"],
+    ["Prof. Toshiyuki Kawasaki", "Nishinippon Institute of Technology, Japan", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr.%20Toshiyuki%20Kawasaki.png"],
+    ["Prof. Eric Robert", "CNRS / GREMI / Université d'Orléans, France", "https://nectar.dst.gov.in/sites/default/files/inline-images/Eric%20Robert_0.jpeg"],
+    ["Prof. Eun Ha Choi", "Director, PBRC, Kwangwoon University, Seoul", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Eun%20Ha%20Choi.png"],
+    ["Prof. Joanna Pawlat", "Lublin University of Technology, Poland", "https://nectar.dst.gov.in/sites/default/files/inline-images/Joanna%20PAW.png"],
+    ["Dr. Codrina Ionita-Schrittwieser", "University of Innsbruck", "https://nectar.dst.gov.in/sites/default/files/inline-images/Codrina%20Ionita_0.png"],
+    ["Dr. Raju Khanal", "Tribhuvan University, Nepal", "https://nectar.dst.gov.in/sites/default/files/inline-images/Raju%20Khana_0.png"],
+    ["Prof. Amita Das", "IIT Delhi", "https://nectar.dst.gov.in/sites/default/files/inline-images/Amita%20Das.png"],
+    ["Dr. Katsuyuki Takahashi", "Associate Professor, Iwate University", "https://nectar.dst.gov.in/sites/default/files/inline-images/Katsuyuki%20Takahashi.png"],
+    ["Prof. Vandana Miller", "M.D., Drexel University College of Medicine, Philadelphia, USA", "https://nectar.dst.gov.in/sites/default/files/inline-images/Vandana%20Miller.png"],
+    ["Prof. Dan-Gheorghe Dimitriu", "University of Iasi (UAIC), Romania", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dan-Gheorghe.png"],
+    ["Dr. Johannes Gruenwald", "University of Graz, Austria", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr.%20Johannes.png"],
+    ["Prof. Yun-Chien Cheng", "NYCU, Taiwan", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Yun%20CHien.png"],
+    ["Prof. Ishikawa Kenji", "Nagoya University, Japan", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Ishikawa%20Kenji.png"],
+    ["Prof. Michael Keidar", "George Washington University, USA", "https://nectar.dst.gov.in/sites/default/files/inline-images/Michael%20Kaeidar.png"],
+    ["Prof. Koichi Takaki", "Iwate University, Japan", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Koichi%20Takaki.png"],
+    ["Prof. Zdenko Machala", "Comenius University Bratislava, Slovakia", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Zdenko%20Machala.png"],
+    ["Dr. Pradoong Suanpoot", "Maejo University Phrae Campus, Thailand", "https://nectar.dst.gov.in/sites/default/files/inline-images/BB58D34F-CF1D-41C0-94C1-444E9D76F1F8.jpg"],
+    ["Prof. Ram Prakash", "IIT Jodhpur; Coordinator, COFHA International Consortium", "https://nectar.dst.gov.in/sites/default/files/inline-images/Ram%20Prakash.png"],
+    ["Prof. Pankaj Attri", "Associate Professor, Kyushu University; Co-coordinator, COFHA International Consortium", "https://nectar.dst.gov.in/sites/default/files/inline-images/Pankaj%20Attri.png"],
+    ["Prof. Nagendra Kumar Kaushik", "Kwangwoon University, Seoul, South Korea; Co-coordinator, COFHA International Consortium", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Nagendra%20Kumar.png"]
+];
+
+const nationalMembers = [
+    ["Mr. Sunil Kumar", "IFS, Addl. Sec. & AI Head, DST, Govt. of India", "https://nectar.dst.gov.in/sites/default/files/inline-images/Sunil%20Kumar.png", "Patron"],
+    ["Dr. Ranjana Aggarwal", "Scientist-H, CSIR-NIScPR", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr%20Ranjana%20Agarwal_0.jpg"],
+    ["Prof. Lakshminarayana Rao", "IISc Bangalore", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof%20LakshmiRao_0.jpg"],
+    ["Prof. Ashok K. Das", "OSHEC, Bhubaneshwar", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Ashok%20K%20Das.png"],
+    ["Dr. Sudhir Kumar Nema", "FCIPT-IPR, Gandhinagar", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof%20Sudhir.png"],
+    ["Dr. S. R. Mohanty", "Professor-G, Director, CPP-IPR", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr.%20S.R%20.%20Mohanty.png"],
+    ["Prof. B. K. Saikia", "CPP-IPR, Guwahati", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20B.%20K.%20Saikia.png"],
+    ["Prof. Ramesh Narayanan", "IIT Delhi", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Ramesh%20Narayan.png"],
+    ["Dr. Konga Gopikrishna", "Scientist F, AI Division, DST, Govt. of India", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prof.%20Konga%20Gopikrishna.jpeg"],
+    ["Dr. Usha Dixit", "Scientist-F, DST, Govt. of India", "https://nectar.dst.gov.in/sites/default/files/inline-images/Usha%20dixit.png"],
+    ["Venkat Ramani", "Director, Aditya High Vacuum Private Limited (AHV), Ahmedabad", "https://nectar.dst.gov.in/sites/default/files/inline-images/Venkat%20Ramani.png"],
+    ["Prof. K. S. Ganesh Prasad", "IAR, Gandhinagar", "https://nectar.dst.gov.in/sites/default/files/inline-images/Ganesh%20Prasad1.png"],
+    ["Dr. Alphonsa Joseph", "FCIPT-IPR, Gandhinagar", "https://nectar.dst.gov.in/sites/default/files/inline-images/Alphonsa%20Joseph.png"],
+    ["Prof. Sudeep Bhattacharjee", "IIT Kanpur", "https://nectar.dst.gov.in/sites/default/files/inline-images/Sudeep%20Bhattacharjee.png"],
+    ["Dr. Utpal Deka", "SMIT, Sikkim Manipal University", "https://nectar.dst.gov.in/sites/default/files/inline-images/Dr%20Utpal%20Deka_0.jpg"],
+    ["Dr. Joydeep Ghosh", "IPR, Gandhinagar", "https://nectar.dst.gov.in/sites/default/files/inline-images/Joydeep%20.png"],
+    ["Prof. Suraj Kumar Sinha", "Central University of Pondicherry", "https://nectar.dst.gov.in/sites/default/files/inline-images/Suraj%20Kumar%20.png"],
+    ["Dr. Paritosh Chaudhuri", "Dean (R&D), IPR", "https://nectar.dst.gov.in/sites/default/files/inline-images/Paritosh%20Chaudhuri.png"],
+    ["Prof. Arup Ratan Pal", "IASST, Guwahati", "https://nectar.dst.gov.in/sites/default/files/inline-images/Arup%20Ratan%20Pa.png"],
+    ["Prof. Nilakshi Das", "Tezpur University", "https://nectar.dst.gov.in/sites/default/files/inline-images/Nilakshi%20Das.png"],
+    ["Dr. Satyananda Kar", "IIT Delhi", "https://nectar.dst.gov.in/sites/default/files/inline-images/Satyananda%20Kar.png"],
+    ["Mr. Narasimham PVSL", "Chairman, Teewave Technologies", "https://nectar.dst.gov.in/sites/default/files/inline-images/ramasing.jpeg"],
+    ["Dr. S. Ghorui", "BARC, Mumbai", "https://nectar.dst.gov.in/sites/default/files/inline-images/Ghorui%20BARC.png"],
+    ["Prof. Prabhat Ranjan", "CEO and Co-founder, ASPL Fusion", "https://nectar.dst.gov.in/sites/default/files/inline-images/Prabha%20Rajan.jpg"]
+];
+
+function createMember(member) {
+    const [name, role, image, tag] = member;
+
+    const card = document.createElement("div");
+    card.className = "member";
+
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = name;
+    img.loading = "lazy";
+    img.onerror = function() {
+        this.style.visibility = "hidden";
+    };
+
+    const info = document.createElement("div");
+    info.className = "member-info";
+
+    const memberName = document.createElement("div");
+    memberName.className = "member-name";
+    memberName.textContent = name;
+
+    const memberRole = document.createElement("div");
+    memberRole.className = "member-role";
+    memberRole.textContent = role;
+
+    info.appendChild(memberName);
+    info.appendChild(memberRole);
+
+    if (tag) {
+        const memberTag = document.createElement("div");
+        memberTag.className = "member-tag";
+        memberTag.textContent = tag;
+        info.appendChild(memberTag);
+    }
+
+    card.appendChild(img);
+    card.appendChild(info);
+
+    return card;
+}
+
+const internationalContainer = document.getElementById("international-members");
+const nationalContainer = document.getElementById("national-members");
+
+internationalMembers.forEach(member => {
+    internationalContainer.appendChild(createMember(member));
+});
+
+nationalMembers.forEach(member => {
+    nationalContainer.appendChild(createMember(member));
+});
+</script>
+
+</body>
+</html>
